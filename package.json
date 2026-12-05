@@ -1,0 +1,14 @@
+{
+  "name": "csv-greenhouse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Inspect and repair small delimited tables in the browser",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

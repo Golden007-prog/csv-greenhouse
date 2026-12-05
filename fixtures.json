@@ -1,0 +1,116 @@
+[
+  {
+    "id": "seed-exchange",
+    "title": "Seed exchange",
+    "description": "Repeated label, missing label and uneven seed inventory.",
+    "delimiter": ",",
+    "source": "plant,stock,Stock,\nBasil,12,3,North\n\"Pea, dwarf\",8,2\nKale,twelve,0,West,trial\n",
+    "before": [
+      "duplicate-header",
+      "blank-header",
+      "ragged-row",
+      "ragged-row",
+      "mixed-kinds"
+    ],
+    "after": [
+      "mixed-kinds"
+    ],
+    "clean": [
+      [
+        "plant",
+        "stock",
+        "Stock_2",
+        "column_4",
+        "column_5"
+      ],
+      [
+        "Basil",
+        "12",
+        "3",
+        "North",
+        ""
+      ],
+      [
+        "Pea, dwarf",
+        "8",
+        "2",
+        "",
+        ""
+      ],
+      [
+        "Kale",
+        "twelve",
+        "0",
+        "West",
+        "trial"
+      ]
+    ]
+  },
+  {
+    "id": "field-notes",
+    "title": "Field notebook",
+    "description": "Semicolon records with embedded newlines, escaped quotes and leading-zero identifiers.",
+    "delimiter": ";",
+    "source": "plot;note;ready\n007;\"warm; dry\";true\n009;\"Line one\nLine \"\"two\"\"\";false\n011;;true\n",
+    "before": [],
+    "after": [],
+    "clean": [
+      [
+        "plot",
+        "note",
+        "ready"
+      ],
+      [
+        "007",
+        "warm; dry",
+        "true"
+      ],
+      [
+        "009",
+        "Line one\nLine \"two\"",
+        "false"
+      ],
+      [
+        "011",
+        "",
+        "true"
+      ]
+    ]
+  },
+  {
+    "id": "market-stalls",
+    "title": "Market stall list",
+    "description": "Tab-separated bookings with colliding generated names and blank cells.",
+    "delimiter": "\t",
+    "source": "stall\t\tcolumn_2\tZONE\tzone\n01\tA\tleft\tE\tWest\n02\tB\tright\tN\n",
+    "before": [
+      "blank-header",
+      "duplicate-header",
+      "ragged-row"
+    ],
+    "after": [],
+    "clean": [
+      [
+        "stall",
+        "column_2_2",
+        "column_2",
+        "ZONE",
+        "zone_2"
+      ],
+      [
+        "01",
+        "A",
+        "left",
+        "E",
+        "West"
+      ],
+      [
+        "02",
+        "B",
+        "right",
+        "N",
+        ""
+      ]
+    ]
+  }
+]
